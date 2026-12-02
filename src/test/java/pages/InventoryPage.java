@@ -145,23 +145,39 @@ public class InventoryPage {
 
     public void addProductToCart(String name) {
 
-        WebElement button = findProduct(name)
-            .findElement(addToCartButton);
+        int previousCount = getCartCount();
+
+        WebElement button =
+            findProduct(name).findElement(addToCartButton);
 
         wait.until(ExpectedConditions
             .elementToBeClickable(button))
             .click();
-    }
+
+        wait.withMessage(
+            "Cart count did not increase after adding: " + name
+        ).until(currentDriver ->
+            getCartCount() == previousCount + 1
+        );
+}
 
     public void removeProductFromCart(String name) {
 
-        WebElement button = findProduct(name)
-            .findElement(removeButton);
+        int previousCount = getCartCount();
+
+        WebElement button =
+            findProduct(name).findElement(removeButton);
 
         wait.until(ExpectedConditions
             .elementToBeClickable(button))
             .click();
-    }
+
+        wait.withMessage(
+            "Cart count did not decrease after removing: " + name
+        ).until(currentDriver ->
+            getCartCount() == previousCount - 1
+        );
+}
 
     public int getCartCount() {
 
