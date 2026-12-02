@@ -17,6 +17,8 @@ public class InventoryPage {
     private final WebDriver driver;
     private final WebDriverWait wait;
 
+    // Inventory locators
+
     private final By inventoryItems =
         By.cssSelector("[data-test='inventory-item']");
 
@@ -29,6 +31,22 @@ public class InventoryPage {
     private final By sortDropdown =
         By.cssSelector("[data-test='product-sort-container']");
 
+    // Shopping cart locators
+
+    private final By cartBadge =
+        By.cssSelector("[data-test='shopping-cart-badge']");
+
+    private final By cartLink =
+        By.cssSelector("[data-test='shopping-cart-link']");
+
+    private final By addToCartButton =
+        By.cssSelector("button[data-test^='add-to-cart-']");
+
+    private final By removeButton =
+        By.cssSelector("button[data-test^='remove-']");
+
+    // Constructor
+
     public InventoryPage(WebDriver driver, int waitSeconds) {
 
         this.driver = driver;
@@ -36,6 +54,8 @@ public class InventoryPage {
         this.wait = new WebDriverWait(
             driver, Duration.ofSeconds(waitSeconds));
     }
+
+    // Inventory methods
 
     public List<WebElement> getProducts() {
 
@@ -95,5 +115,73 @@ public class InventoryPage {
             return !name.isBlank()
                 && amount.compareTo(BigDecimal.ZERO) > 0;
         });
+    }
+
+    // Product lookup methods
+
+    private WebElement findProduct(String name) {
+
+        return getProducts().stream()
+            .filter(product -> product
+                .findElement(productName)
+                .getText()
+                .equals(name))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Product not found: " + name));
+    }
+
+    public BigDecimal getProductPrice(String name) {
+
+        String price = findProduct(name)
+            .findElement(productPrice)
+            .getText();
+
+        return new BigDecimal(
+            price.replace("$", "").trim());
+    }
+
+    // Shopping cart methods
+
+    public void addProductToCart(String name) {
+
+        WebElement button = findProduct(name)
+            .findElement(addToCartButton);
+
+        wait.until(ExpectedConditions
+            .elementToBeClickable(button))
+            .click();
+    }
+
+    public void removeProductFromCart(String name) {
+
+        WebElement button = findProduct(name)
+            .findElement(removeButton);
+
+        wait.until(ExpectedConditions
+            .elementToBeClickable(button))
+            .click();
+    }
+
+    public int getCartCount() {
+
+        List<WebElement> badges =
+            driver.findElements(cartBadge);
+
+        if (badges.isEmpty()) {
+            return 0;
+        }
+
+        return Integer.parseInt(badges.get(0).getText());
+    }
+
+    public void openCart() {
+
+        wait.until(ExpectedConditions
+            .elementToBeClickable(cartLink))
+            .click();
+
+        wait.until(ExpectedConditions
+            .urlContains("cart.html"));
     }
 }
