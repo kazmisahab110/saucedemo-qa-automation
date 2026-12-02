@@ -2,6 +2,8 @@
 package base;
 
 import utils.DriverFactory;
+import utils.TestFailureExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.AfterEach;
@@ -13,11 +15,18 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
+@ExtendWith(TestFailureExtension.class)
 public class BaseTest {
 
     protected WebDriver driver;
     protected Properties config;
     protected int explicitWait;
+
+
+
+    public WebDriver getDriver() {
+    return driver;
+}
 
     @BeforeEach
     public void setUp() throws Exception {
