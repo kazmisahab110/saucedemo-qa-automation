@@ -538,3 +538,53 @@ controlled retesting and professional QA documentation.
 - [Exploratory Testing Report](ExploratoryTesting.md)
 - [Detailed Bug Reports](BugReports.md)
 - [Project README](../README.md)
+
+## Post-Cleanup Regression Investigation
+
+**Execution date:** December 30, 2026
+
+### Initial Observation
+
+During a full Chrome headless regression execution, 20 of 26 automated test cases passed, while six encountered Selenium TimeoutException errors.
+
+The affected test cases were TC16, TC19, TC20, TC21, TC23 and TC24. The observed errors involved cart removal, cart count synchronization and checkout validation message visibility.
+
+Automatic failure screenshots and Surefire reports were captured and retained for investigation.
+
+### Investigation Approach
+
+- Reviewed exception messages and stack traces.
+- Reviewed browser, Java, Maven and Selenium environment information.
+- Inspected relevant page objects and test implementations.
+- Executed the six affected test cases in headed and headless Chrome.
+- Performed two consecutive full headless Chrome regression executions.
+- Preserved the original and subsequent test execution reports.
+
+### Retest Results
+
+| Execution                  | Executed | Passed | Failures | Errors | Skipped |
+| -------------------------- | -------: | -----: | -------: | -----: | ------: |
+| Initial Chrome regression  |       26 |     20 |        0 |      6 |       0 |
+| Targeted headed retest     |        6 |      6 |        0 |      0 |       0 |
+| Targeted headless retest   |        6 |      6 |        0 |      0 |       0 |
+| Full headless regression 1 |       26 |     26 |        0 |      0 |       0 |
+| Full headless regression 2 |       26 |     26 |        0 |      0 |       0 |
+| **Total**                  |   **90** | **84** |    **0** |  **6** |   **0** |
+
+All 64 subsequent test executions completed successfully without failures, errors or skipped tests.
+
+### Environment Observation
+
+Selenium reported a Chrome DevTools Protocol compatibility warning because the installed Chrome version was 159 and the nearest supported CDP version was 158.
+
+The warning appeared during both unsuccessful and successful executions. Therefore, it was not established as the root cause of the observed errors.
+
+### Investigation Conclusion
+
+The original timeout errors were not reproduced during targeted retesting or two consecutive full regression executions.
+
+The root cause remains unconfirmed. No permanent defect resolution is claimed, and no test assertions were weakened to obtain successful results.
+
+The latest full Chrome regression completed with all 26 automated test cases passing.
+
+The framework is considered suitable for proceeding to repository publication and continuous integration verification, with intermittent execution errors retained as a known reliability risk.
