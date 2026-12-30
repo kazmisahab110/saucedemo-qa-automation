@@ -1,6 +1,28 @@
-﻿target/
+﻿# Maven build output
+target/
+
+# IDE configuration
 .idea/
 *.iml
 .vscode/
+
+# Logs
 *.log
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Generated test execution reports
+documentation/test-results/
+
+# Automatically generated failure screenshots
+screenshots/failures/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Java compiled files
+*.class
