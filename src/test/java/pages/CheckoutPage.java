@@ -1,18 +1,17 @@
 
 package pages;
 
+import java.math.BigDecimal;
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-
-import java.time.Duration;
-import java.math.BigDecimal;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class CheckoutPage {
 
-    private final WebDriver driver;
     private final WebDriverWait wait;
 
     // Customer information locators
@@ -64,11 +63,9 @@ public class CheckoutPage {
 
     public CheckoutPage(WebDriver driver, int waitSeconds) {
 
-        this.driver = driver;
-
-        this.wait = new WebDriverWait(
-            driver, Duration.ofSeconds(waitSeconds));
-    }
+    this.wait = new WebDriverWait(
+        driver, Duration.ofSeconds(waitSeconds));
+}
 
     // Customer information methods
 
