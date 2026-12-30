@@ -2187,3 +2187,1596 @@ No application source code changes or production
 fixes have been performed.
 
 ---
+
+## BUG-011: Incorrect Backpack Image Displayed on Inventory Page
+
+### Defect Information
+
+- **Bug ID:** BUG-011
+- **Module:** Inventory / Product Images
+- **Test Case:** VIS-01
+- **Severity:** Medium (S3)
+- **Priority:** P2
+- **Defect Type:** Visual / Data Consistency
+- **Status:** Open
+- **Environment:** Windows 11, Google Chrome
+- **Application:** https://www.saucedemo.com/
+- **Affected Account:** visual_user
+- **Baseline Account:** standard_user
+- **Affected Product:** Sauce Labs Backpack
+- **Root Cause:** Not established
+- **Related Defect:** BUG-001
+
+### Description
+
+When logged in as visual_user, the Sauce Labs
+Backpack displays an incorrect product image
+on the inventory page.
+
+However, when the customer selects the Backpack
+and navigates to its individual product details
+page, the correct Backpack image is displayed.
+
+This creates an inconsistency between the
+inventory page and the product details page.
+
+The observed defect may cause customers to
+misidentify the product while browsing the
+inventory.
+
+### Preconditions
+
+- SauceDemo is accessible.
+- User is logged in as visual_user.
+- The inventory page is displayed.
+- Sauce Labs Backpack is available.
+
+### Test Data
+
+| Field             | Value               |
+| ----------------- | ------------------- |
+| Affected username | visual_user         |
+| Baseline username | standard_user       |
+| Password          | secret_sauce        |
+| Product           | Sauce Labs Backpack |
+
+### Steps to Reproduce
+
+1. Navigate to https://www.saucedemo.com/.
+2. Enter visual_user as the username.
+3. Enter secret_sauce as the password.
+4. Click Login.
+5. Locate Sauce Labs Backpack on the inventory page.
+6. Observe the displayed product image.
+7. Click the Sauce Labs Backpack product name.
+8. Observe the image on the product details page.
+9. Compare the images displayed on both pages.
+
+### Expected Result
+
+The Sauce Labs Backpack should display the
+correct corresponding product image on both
+the inventory and product details pages.
+
+Product images should remain consistent with
+the selected product name and description.
+
+Navigating between application pages should
+not introduce an incorrect product image.
+
+### Actual Result
+
+The Sauce Labs Backpack displays an incorrect
+image on the inventory page.
+
+After navigating to the individual product
+details page, the correct Backpack image
+is displayed.
+
+The product image is therefore inconsistent
+across the two application pages.
+
+### Test Execution Results
+
+| Verification                   | Expected Result      | Actual Result        | Status |
+| ------------------------------ | -------------------- | -------------------- | ------ |
+| Backpack inventory image       | Correct image        | Incorrect image      | Fail   |
+| Backpack details image         | Correct image        | Correct image        | Pass   |
+| Product details navigation     | Correct product page | Correct product page | Pass   |
+| Image consistency across pages | Consistent           | Inconsistent         | Fail   |
+
+### Comparison with Related Defect BUG-001
+
+| Behaviour                      | BUG-001          | BUG-011             |
+| ------------------------------ | ---------------- | ------------------- |
+| Affected account               | problem_user     | visual_user         |
+| Reported inventory image scope | All six products | Sauce Labs Backpack |
+| Incorrect inventory image      | Yes              | Yes                 |
+| Correct Backpack details image | Not established  | Yes                 |
+
+Although both defects involve incorrect
+product images, the observed scope and
+application behaviour differ.
+
+A shared underlying technical cause has
+not been independently established.
+
+### Business and User Impact
+
+Product images help customers identify
+products and make informed purchasing
+decisions.
+
+Incorrect product images could result in:
+
+- Product misidentification.
+- Customer confusion.
+- Reduced confidence in product information.
+- Difficulty comparing products.
+- Additional navigation to verify products.
+- Potentially reduced purchase conversion rates.
+
+These are potential impacts in a production
+e-commerce environment rather than measured
+business losses.
+
+### Severity and Priority Justification
+
+**Severity: Medium (S3)**
+
+The defect affects the accuracy of product
+information displayed to customers.
+
+However, the correct image remains accessible
+on the individual product details page.
+
+No independent purchase-blocking behaviour
+was established for this image defect.
+
+**Priority: P2**
+
+The issue should be addressed because accurate
+product images are important to the customer
+shopping experience.
+
+### Workaround
+
+Customers can open the Sauce Labs Backpack
+product details page to view the correct image.
+
+This workaround requires additional navigation
+and does not correct the inventory image.
+
+### Screenshot Evidence
+
+#### Evidence 1 - Incorrect Inventory Image
+
+![Incorrect Backpack image for visual_user](../screenshots/bugs/BUG-011-incorrect-backpack-inventory-image.png)
+
+#### Evidence 2 - Correct Product Details Image
+
+![Correct Backpack details image for visual_user](../screenshots/bugs/BUG-011-correct-backpack-details-image.png)
+
+#### Evidence 3 - Standard User Baseline
+
+![Correct Backpack inventory image for standard_user](../screenshots/bugs/BUG-011-standard-user-backpack-image.png)
+
+### Recommended Resolution
+
+Investigate the association between product
+records and their corresponding image
+resources on the inventory page.
+
+Verify that the correct image is retrieved
+and displayed for Sauce Labs Backpack.
+
+Ensure that inventory and product details
+pages display consistent product images.
+
+The underlying technical cause has not been
+independently established.
+
+### Recommended Regression Testing
+
+After a fix is implemented, verify:
+
+- Correct Backpack image on the inventory page.
+- Correct Backpack image on the details page.
+- Correct images for all six inventory products.
+- Image consistency between application pages.
+- Image consistency after page reload.
+- Image consistency after back navigation.
+- Image accuracy after product sorting.
+- Image accuracy across supported user accounts.
+- Image rendering across desktop and mobile viewports.
+- Image accuracy across Chrome, Firefox and Edge.
+
+### Investigation Limitations
+
+The incorrect Backpack inventory image was
+reported during manual exploratory testing.
+
+The remaining products have not been individually
+documented in this defect investigation.
+
+Image behaviour across repeated fresh sessions
+has not been independently established.
+
+### Additional Notes
+
+SauceDemo is a deliberately fault-injected
+demonstration application designed for
+software testing practice.
+
+This report documents observed application
+behaviour as part of a QA portfolio project.
+
+No application source code changes or
+production fixes have been performed.
+
+---
+
+## BUG-012: Inconsistent and Unstable Product Pricing Across Application Pages
+
+### Defect Information
+
+- **Bug ID:** BUG-012
+- **Module:** Inventory / Product Details / Pricing
+- **Test Case:** VIS-07
+- **Severity:** High (S2)
+- **Priority:** P1
+- **Defect Type:** Functional / Data Consistency
+- **Status:** Open - Confirmed
+- **Environment:** Windows 11, Google Chrome
+- **Application:** https://www.saucedemo.com/
+- **Affected Account:** visual_user
+- **Baseline Account:** standard_user
+- **Affected Products:** All six tested inventory products
+- **Root Cause:** Not established
+
+### Description
+
+When logged in as visual_user, product prices
+displayed on the inventory page are inconsistent
+with the prices displayed on individual product
+details pages.
+
+Additional exploratory testing revealed that
+inventory prices change unexpectedly whenever
+the inventory page is reloaded or revisited
+through back navigation.
+
+All six tested products displayed price
+discrepancies during the initial investigation.
+
+An unexpected Bolt T-Shirt details price of
+$1.99 was initially recorded. However, subsequent
+testing displayed the correct product details
+price. The initial discrepancy was not reproduced.
+
+A separate shopping cart investigation using
+Sauce Labs Backpack demonstrated that its
+shopping cart price remained correct despite
+the incorrect inventory price.
+
+During subsequent checkout testing, the
+application returned to the shopping cart
+instead of displaying the checkout overview.
+
+This checkout navigation failure is being
+investigated separately from the pricing defect.
+
+### Preconditions
+
+- SauceDemo is accessible.
+- User is logged in as visual_user.
+- The inventory page is displayed.
+- All six inventory products are available.
+- The shopping cart is empty before the
+  single-product cart verification.
+
+### Test Data
+
+| Field                     | Value                      |
+| ------------------------- | -------------------------- |
+| Affected username         | visual_user                |
+| Baseline username         | standard_user              |
+| Password                  | secret_sauce               |
+| Products tested           | All six inventory products |
+| Cart verification product | Sauce Labs Backpack        |
+| Product quantity          | 1                          |
+| Backpack reference price  | $29.99                     |
+
+### Scenario 1 - Inconsistent Prices Across Application Pages
+
+#### Steps to Reproduce
+
+1. Navigate to https://www.saucedemo.com/.
+2. Enter visual_user as the username.
+3. Enter secret_sauce as the password.
+4. Click Login.
+5. Locate Sauce Labs Backpack on the inventory page.
+6. Record the displayed inventory price.
+7. Click the product name.
+8. Record the price on the product details page.
+9. Compare the inventory and details prices.
+10. Return to the inventory page.
+11. Repeat the process for the remaining five products.
+
+#### Expected Result
+
+The price displayed on the inventory page
+should match the price displayed on the
+corresponding product details page unless
+a legitimate pricing adjustment applies
+and is clearly communicated.
+
+Customers should receive consistent pricing
+information when navigating between
+application pages.
+
+#### Actual Result
+
+The inventory and product details pages
+displayed different prices for all six
+tested products during the initial
+exploratory testing session.
+
+### Initial Product-Level Price Verification
+
+| Product                           | Inventory Price | Details Price | Difference | Result |
+| --------------------------------- | --------------: | ------------: | ---------: | ------ |
+| Sauce Labs Backpack               |          $99.94 |        $29.99 |    +$69.95 | Fail   |
+| Sauce Labs Bike Light             |          $52.00 |         $9.99 |    +$42.01 | Fail   |
+| Sauce Labs Bolt T-Shirt           |           $3.49 |         $1.99 |     +$1.50 | Fail   |
+| Sauce Labs Fleece Jacket          |          $87.41 |        $49.99 |    +$37.42 | Fail   |
+| Sauce Labs Onesie                 |          $23.30 |         $7.99 |    +$15.31 | Fail   |
+| Test.allTheThings() T-Shirt (Red) |           $1.81 |        $15.99 |    -$14.18 | Fail   |
+
+The recorded values represent observations
+from the initial exploratory testing session.
+
+The exact inventory prices may differ
+during subsequent test executions because
+the displayed values change after page
+reloads and navigation.
+
+The initially recorded Bolt T-Shirt details
+price was not reproduced during subsequent
+testing. Its details page displayed the
+correct price during the retest.
+
+### Scenario 2 - Inventory Prices Change After Page Reload
+
+#### Steps to Reproduce
+
+1. Log in using visual_user.
+2. Navigate to the inventory page.
+3. Record the displayed product prices.
+4. Reload the page using Ctrl + R.
+5. Observe the newly displayed product prices.
+6. Compare them with the previously recorded values.
+7. Repeat the reload operation.
+
+#### Expected Result
+
+Product prices should remain consistent
+across page reloads unless a legitimate
+pricing update has occurred.
+
+Reloading the inventory page should not
+introduce unexplained changes to product
+prices.
+
+#### Actual Result
+
+The displayed inventory prices change
+after the page is reloaded.
+
+Repeated reload operations were reported
+to produce different displayed prices.
+
+This prevents customers from consistently
+identifying product prices while browsing
+the inventory.
+
+The exact number of reload attempts was
+not recorded during the initial
+exploratory testing session.
+
+### Scenario 3 - Inventory Prices Change After Back Navigation
+
+#### Steps to Reproduce
+
+1. Log in using visual_user.
+2. Navigate to the inventory page.
+3. Record the displayed product prices.
+4. Open an individual product details page.
+5. Return to the inventory page using back navigation.
+6. Record the newly displayed inventory prices.
+7. Compare them with the previously recorded values.
+
+#### Expected Result
+
+Navigating between the inventory and
+product details pages should not
+unexpectedly change product prices.
+
+Customers should be able to return to the
+inventory page without encountering
+unexplained pricing changes.
+
+#### Actual Result
+
+The displayed inventory prices change
+after returning to the inventory page.
+
+The pricing information is therefore
+unstable across application navigation.
+
+### Scenario 4 - Product Details Price Retesting
+
+During the initial investigation, the Sauce
+Labs Bolt T-Shirt displayed a recorded details
+price of $1.99 instead of the previously
+recorded reference price of $15.99.
+
+During subsequent testing, the correct
+product details price was displayed.
+
+#### Retest Results
+
+| Verification               | Initial Result | Retest Result |
+| -------------------------- | -------------- | ------------- |
+| Bolt T-Shirt details price | Fail           | Pass          |
+
+The initial discrepancy was not reproduced
+during retesting.
+
+Further investigation would be required to
+determine whether the initial observation
+represented intermittent application behaviour
+or a recording error.
+
+The confirmed pricing defect primarily
+concerns the inconsistent and unstable
+prices displayed on the inventory page.
+
+### Scenario 5 - Shopping Cart Price Verification
+
+A separate investigation was performed
+to determine whether the incorrect
+inventory pricing affected the shopping
+cart price.
+
+#### Steps to Reproduce
+
+1. Log in using visual_user.
+2. Ensure the shopping cart is empty.
+3. Locate Sauce Labs Backpack.
+4. Observe its inventory price.
+5. Add Sauce Labs Backpack to the shopping cart.
+6. Open the shopping cart.
+7. Record the displayed product price.
+8. Compare the shopping cart price with the
+   reference product price.
+
+#### Expected Result
+
+The shopping cart should display the
+correct product price.
+
+The Sauce Labs Backpack should retain
+its reference price of $29.99.
+
+#### Actual Result
+
+The shopping cart displayed the correct
+Sauce Labs Backpack price of $29.99.
+
+The incorrect inventory price did not
+carry over into the tested shopping cart.
+
+#### Shopping Cart Verification Results
+
+| Verification                 | Expected | Actual | Result |
+| ---------------------------- | -------: | -----: | ------ |
+| Backpack shopping cart price |   $29.99 | $29.99 | Pass   |
+
+Shopping cart pricing for the remaining
+five products was not independently
+verified during this investigation.
+
+### Scenario 6 - Checkout Financial Verification
+
+An additional investigation was performed
+to determine whether the inconsistent
+inventory prices affected checkout
+financial calculations.
+
+During the initial investigation, correct
+checkout financial values were recorded.
+
+However, during subsequent testing, the
+application returned to the shopping cart
+instead of displaying the checkout overview.
+
+As a result, the checkout financial
+verification could not be completed
+during the latest retest.
+
+#### Expected Financial Calculations
+
+| Field         | Expected Value |
+| ------------- | -------------: |
+| Product price |         $29.99 |
+| Quantity      |              1 |
+| Item subtotal |         $29.99 |
+| Tax           |          $2.40 |
+| Final total   |         $32.39 |
+
+#### Calculation Verification
+
+- Product price: $29.99
+- Quantity: 1
+- Expected subtotal: $29.99
+- Observed application tax rate: 8%
+- Calculated tax: $29.99 x 0.08 = $2.3992
+- Rounded tax: $2.40
+- Expected total: $29.99 + $2.40 = $32.39
+
+The 8% tax rate is based on previously
+observed SauceDemo application behaviour
+rather than a formal business requirement
+or real-world tax rate.
+
+#### Financial Verification Results
+
+| Verification        | Initial Recorded Result | Latest Retest |
+| ------------------- | ----------------------- | ------------- |
+| Backpack cart price | $29.99 - Pass           | $29.99 - Pass |
+| Checkout subtotal   | $29.99 - Pass           | Blocked       |
+| Checkout tax        | $2.40 - Pass            | Blocked       |
+| Checkout total      | $32.39 - Pass           | Blocked       |
+
+The latest checkout financial verification
+could not be completed because the application
+did not reach the checkout overview page.
+
+The previously recorded checkout values
+could not be reconfirmed during the
+latest retest.
+
+The checkout navigation failure is being
+investigated separately.
+
+A relationship between the pricing defect
+and the checkout navigation failure has
+not been established.
+
+### Test Execution Summary
+
+| Verification                               | Result  |
+| ------------------------------------------ | ------- |
+| Products tested for price consistency      | 6       |
+| Products with consistent initial prices    | 0       |
+| Products with inconsistent initial prices  | 6       |
+| Initial product price mismatch rate        | 100%    |
+| Inventory price stability after reload     | Fail    |
+| Inventory price stability after navigation | Fail    |
+| Bolt T-Shirt details price retest          | Pass    |
+| Backpack shopping cart price               | Pass    |
+| Checkout overview navigation retest        | Fail    |
+| Checkout subtotal retest                   | Blocked |
+| Checkout tax retest                        | Blocked |
+| Checkout total retest                      | Blocked |
+
+### Investigation Findings
+
+The investigation identified the following
+pricing-related behaviours:
+
+- All six tested products displayed
+  inconsistent inventory and details prices
+  during the initial investigation.
+
+- Inventory prices changed after page reloads.
+
+- Inventory prices changed after returning
+  to the inventory page.
+
+- The initially recorded Bolt T-Shirt
+  details price discrepancy was not
+  reproduced during retesting.
+
+- The tested Backpack shopping cart price
+  remained correct.
+
+- Checkout financial verification was
+  blocked during the latest retest due
+  to an unexpected navigation failure.
+
+The observed inventory pricing symptoms
+have been grouped under a single pricing
+consistency defect.
+
+A shared underlying technical cause has
+not been independently established.
+
+### Business and User Impact
+
+Accurate pricing information is a core
+requirement of an e-commerce application.
+
+Customers rely on displayed prices when
+comparing products, evaluating affordability
+and making purchasing decisions.
+
+In a production environment, similar
+behaviour could result in:
+
+- Misleading product pricing.
+- Incorrect purchasing decisions.
+- Difficulty comparing products.
+- Unexpected differences between inventory
+  and shopping cart prices.
+- Reduced customer confidence.
+- Pricing disputes.
+- Shopping cart abandonment.
+- Increased customer support requests.
+- Potential revenue loss.
+
+Customers may decide not to purchase
+products because their displayed inventory
+prices are significantly higher than
+their correct reference prices.
+
+Alternatively, customers may expect lower
+prices based on incorrect inventory
+information and encounter higher prices
+later in the purchasing workflow.
+
+Actual financial losses, incorrect charges
+or incorrect completed transactions were
+not established during this investigation.
+
+### Severity and Priority Justification
+
+**Severity: High (S2)**
+
+The defect affects important pricing
+information across all six tested
+inventory products.
+
+Prices are inconsistent between pages
+and change unexpectedly during normal
+application navigation.
+
+Although the tested Backpack shopping
+cart price remained correct, customers
+cannot reliably use inventory prices
+to make purchasing decisions.
+
+The defect is not classified as Critical
+because incorrect completed transactions
+or a complete purchase blockage caused
+specifically by the pricing defect have
+not been demonstrated.
+
+**Priority: P1**
+
+Accurate and consistent product pricing
+is essential to an e-commerce application.
+
+The defect should receive high remediation
+priority before production release because
+it affects the reliability of product
+information presented to customers.
+
+### Workaround
+
+Customers can navigate to individual
+product details pages to verify displayed
+product prices.
+
+For the tested Sauce Labs Backpack,
+the product details page and shopping
+cart displayed the correct reference price.
+
+The Bolt T-Shirt also displayed its
+correct details price during retesting.
+
+However, price consistency across all
+products and subsequent navigation events
+has not been fully established.
+
+Therefore, viewing the product details
+page or shopping cart may provide a
+temporary workaround, but its reliability
+across all affected products has not
+been confirmed.
+
+### Screenshot Evidence
+
+#### Evidence 1 - Inventory Prices Before Reload
+
+The following screenshot captures the
+inventory prices displayed before
+reloading the page.
+
+![Initial inventory prices](../screenshots/bugs/BUG-012-inventory-before-reload.png)
+
+#### Evidence 2 - Inventory Prices After Reload
+
+The following screenshot demonstrates
+the changed inventory prices after
+reloading the page.
+
+![Changed inventory prices after reload](../screenshots/bugs/BUG-012-inventory-after-reload.png)
+
+#### Evidence 3 - Inventory Prices After Back Navigation
+
+The following screenshot captures the
+inventory prices after returning from
+a product details page.
+
+![Changed inventory prices after navigation](../screenshots/bugs/BUG-012-inventory-after-back-navigation.png)
+
+#### Evidence 4 - Correct Backpack Details Price
+
+The following screenshot demonstrates
+the Backpack details page displaying
+the correct reference price.
+
+![Backpack details price](../screenshots/bugs/BUG-012-backpack-details-price.png)
+
+#### Evidence 5 - Correct Backpack Shopping Cart Price
+
+The following screenshot demonstrates
+that the Backpack shopping cart price
+remains correct despite the incorrect
+inventory pricing.
+
+![Backpack shopping cart price](../screenshots/bugs/BUG-012-cart-price.png)
+
+#### Evidence 6 - Standard User Baseline Prices
+
+The following screenshot provides the
+standard_user inventory pricing baseline
+for comparison with the affected account.
+
+![Standard user inventory prices](../screenshots/bugs/BUG-012-standard-user-inventory-prices.png)
+
+### Recommended Resolution
+
+Investigate the source and rendering
+of product pricing information across
+the inventory, product details and
+shopping cart pages.
+
+Ensure that all application pages use
+consistent and authoritative pricing
+information.
+
+Investigate why inventory prices change
+after page reloads and back navigation.
+
+Verify that product prices are not
+unexpectedly modified during application
+navigation or rendering.
+
+Ensure that displayed prices remain
+consistent throughout the purchasing
+workflow.
+
+Investigate the checkout navigation
+failure separately before completing
+checkout financial regression testing.
+
+The underlying technical cause of the
+pricing defect has not been independently
+established.
+
+### Recommended Regression Testing
+
+After a fix is implemented, verify:
+
+- Correct inventory prices for all six products.
+- Correct individual product details prices.
+- Price consistency between application pages.
+- Price stability after repeated page reloads.
+- Price stability after back navigation.
+- Price consistency after product sorting.
+- Price consistency after adding products.
+- Price consistency after removing products.
+- Correct shopping cart prices for all products.
+- Correct single-product checkout subtotals.
+- Correct multi-product checkout subtotals.
+- Correct tax calculations.
+- Correct checkout totals.
+- Price consistency across supported accounts.
+- Price consistency across fresh browser sessions.
+- Price consistency across desktop viewports.
+- Price consistency across mobile viewports.
+- Price consistency across Chrome, Firefox and Edge.
+
+Checkout-related regression tests should
+be completed once the checkout overview
+is accessible.
+
+### Investigation Limitations
+
+The initial inventory and product details
+prices represent observations recorded
+during the exploratory testing session.
+
+The exact number of reload and navigation
+attempts was not recorded.
+
+The initially recorded Bolt T-Shirt
+details price discrepancy was not
+reproduced during subsequent testing.
+
+Shopping cart pricing was independently
+verified only for Sauce Labs Backpack.
+
+Shopping cart pricing for the remaining
+five products was not verified.
+
+Checkout financial calculations could not
+be reconfirmed during the latest retest
+because the checkout overview was
+inaccessible.
+
+The stability of individual product
+details prices across repeated reloads
+has not been fully established.
+
+No backend pricing records, application
+source code or completed financial
+transactions were independently examined.
+
+### Additional Notes
+
+SauceDemo is a deliberately fault-injected
+demonstration application designed for
+software testing practice.
+
+This report documents observed application
+behaviour as part of a QA portfolio project.
+
+The severity and priority classifications
+represent proposed QA assessments based
+on potential user and business impact.
+
+No application source code changes,
+production transactions or production
+fixes were performed.
+
+### Subsequent Checkout Retest
+
+A subsequent controlled checkout investigation
+was performed after resetting the application
+state, closing all browser windows and
+starting a fresh session.
+
+All 11 targeted checkout workflow
+verification checks passed.
+
+The checkout overview was successfully
+displayed, the purchase was completed,
+and the order confirmation page appeared.
+
+The previously observed checkout navigation
+failure was not reproduced.
+
+Refer to INV-001 in ExploratoryTesting.md
+for the complete investigation results.
+
+The successful checkout retest does not
+invalidate the independently observed
+inventory pricing inconsistencies.
+
+BUG-012 remains open with High severity
+(S2) and P1 priority.
+
+---
+
+## BUG-013: Misaligned Shopping Cart and Checkout Controls
+
+### Defect Information
+
+- **Bug ID:** BUG-013
+- **Module:** User Interface / Layout
+- **Test Cases:** VIS-03, VIS-05
+- **Severity:** Low (S4)
+- **Priority:** P3
+- **Defect Type:** Visual / UI Alignment
+- **Status:** Open - Confirmed
+- **Environment:** Windows 11, Google Chrome
+- **Application:** https://www.saucedemo.com/
+- **Affected Account:** visual_user
+- **Baseline Account:** standard_user
+- **Affected Components:** Shopping cart icon and Checkout button
+- **Root Cause:** Not established
+
+### Description
+
+When logged in as visual_user, certain user
+interface controls are displayed in incorrect
+positions compared with the standard_user
+application layout.
+
+The shopping cart icon is positioned too low
+within the application header.
+
+Additionally, the Checkout button on the
+shopping cart page is positioned too high
+compared with its expected location.
+
+Both affected controls remain clickable
+and functional during the tested interactions.
+
+The defect therefore affects visual
+consistency and interface presentation
+rather than directly preventing interaction
+with the affected controls.
+
+### Preconditions
+
+- SauceDemo is accessible.
+- Both standard_user and visual_user
+  accounts are available.
+- Google Chrome is running.
+- The inventory page is accessible.
+- At least one product is available
+  to add to the shopping cart.
+
+### Test Data
+
+| Field                | Value               |
+| -------------------- | ------------------- |
+| Affected username    | visual_user         |
+| Baseline username    | standard_user       |
+| Password             | secret_sauce        |
+| Test product         | Sauce Labs Backpack |
+| Affected component 1 | Shopping cart icon  |
+| Affected component 2 | Checkout button     |
+
+### Scenario 1 - Shopping Cart Icon Misalignment
+
+#### Steps to Reproduce
+
+1. Navigate to https://www.saucedemo.com/.
+2. Log in using standard_user.
+3. Observe the shopping cart icon position
+   within the application header.
+4. Record the expected icon placement.
+5. Log out of the application.
+6. Log in using visual_user.
+7. Observe the shopping cart icon position.
+8. Compare its placement with the
+   standard_user baseline.
+9. Click the shopping cart icon.
+10. Verify whether the shopping cart opens.
+
+#### Expected Result
+
+The shopping cart icon should be correctly
+aligned within the application header.
+
+Its placement should remain visually
+consistent across supported user accounts.
+
+The icon should remain accessible and
+functional.
+
+#### Actual Result
+
+The shopping cart icon is positioned
+too low when logged in as visual_user.
+
+Its placement differs from the expected
+position observed under standard_user.
+
+Despite the incorrect alignment, clicking
+the shopping cart icon successfully opens
+the shopping cart page.
+
+### Scenario 2 - Checkout Button Misalignment
+
+#### Steps to Reproduce
+
+1. Log in using standard_user.
+2. Add Sauce Labs Backpack to the cart.
+3. Open the shopping cart.
+4. Observe the Checkout button position.
+5. Record the expected button placement.
+6. Log out and start a clean session.
+7. Log in using visual_user.
+8. Add Sauce Labs Backpack to the cart.
+9. Open the shopping cart.
+10. Observe the Checkout button position.
+11. Compare its placement with the
+    standard_user baseline.
+12. Click the Checkout button.
+13. Verify whether the checkout information
+    page opens successfully.
+
+#### Expected Result
+
+The Checkout button should be correctly
+positioned within the shopping cart layout.
+
+Its placement should remain consistent
+with the expected application design.
+
+Clicking the button should navigate
+to the checkout information page.
+
+#### Actual Result
+
+The Checkout button is positioned too high
+when logged in as visual_user.
+
+Its placement differs from the expected
+position observed under standard_user.
+
+Despite the incorrect positioning, clicking
+the Checkout button successfully opens
+the checkout information page.
+
+### Test Execution Results
+
+| Verification                     | Expected Result             | Actual Result          | Status |
+| -------------------------------- | --------------------------- | ---------------------- | ------ |
+| Shopping cart icon alignment     | Correct header alignment    | Positioned too low     | Fail   |
+| Shopping cart icon functionality | Shopping cart opens         | Shopping cart opens    | Pass   |
+| Checkout button alignment        | Correct cart page alignment | Positioned too high    | Fail   |
+| Checkout button functionality    | Information page opens      | Information page opens | Pass   |
+
+### Test Execution Summary
+
+| Metric                        | Result |
+| ----------------------------- | -----: |
+| Verification checks performed |      4 |
+| Passed                        |      2 |
+| Failed                        |      2 |
+| Blocked                       |      0 |
+| Pass rate                     |    50% |
+| Failure rate                  |    50% |
+
+These results represent the four targeted
+verification checks performed for this
+specific defect investigation.
+
+They do not represent the overall
+visual_user exploratory testing pass rate.
+
+### Cross-Account Comparison
+
+| Component                        | standard_user | visual_user         |
+| -------------------------------- | ------------- | ------------------- |
+| Shopping cart icon alignment     | Correct       | Positioned too low  |
+| Checkout button alignment        | Correct       | Positioned too high |
+| Shopping cart icon functionality | Functional    | Functional          |
+| Checkout button functionality    | Functional    | Functional          |
+
+The visual inconsistencies were identified
+under visual_user when compared with the
+standard_user baseline.
+
+A shared underlying technical cause for
+the two alignment issues has not been
+independently established.
+
+The issues have been grouped under one
+report because both concern incorrect
+positioning of shopping-related controls.
+
+### Business and User Impact
+
+Consistent interface layouts help customers
+navigate an e-commerce application
+efficiently and confidently.
+
+Incorrectly positioned controls may
+negatively affect the overall user
+experience.
+
+Potential impacts include:
+
+- Reduced visual consistency.
+- Reduced interface professionalism.
+- Customer confusion.
+- Difficulty locating familiar controls.
+- Reduced confidence in application quality.
+- Potential usability issues at smaller
+  screen resolutions.
+
+No direct purchase blockage was established
+as a result of the alignment issues.
+
+Both affected controls remained functional
+during the tested interactions.
+
+Potential accessibility and mobile
+responsiveness impacts have not yet been
+independently established.
+
+### Severity and Priority Justification
+
+**Severity: Low (S4)**
+
+The defect affects the visual presentation
+and positioning of application controls.
+
+However, both affected controls remain
+accessible and functional.
+
+The shopping cart icon successfully opens
+the shopping cart page.
+
+The Checkout button successfully opens
+the checkout information page.
+
+No functional blockage caused specifically
+by the incorrect alignment was established.
+
+**Priority: P3**
+
+The defect should be addressed to improve
+interface consistency, usability and
+overall application quality.
+
+However, functional defects affecting
+product pricing, checkout validation and
+purchase completion should receive
+higher remediation priority.
+
+### Workaround
+
+No functional workaround is required
+for the tested desktop interactions.
+
+Customers can continue using the
+shopping cart icon and Checkout button
+despite their incorrect positioning.
+
+The visual inconsistency remains present.
+
+### Screenshot Evidence
+
+#### Evidence 1 - Standard User Header Baseline
+
+The following screenshot captures the
+expected shopping cart icon placement
+under standard_user.
+
+![Correct shopping cart icon alignment](../screenshots/bugs/BUG-013-standard-user-header.png)
+
+#### Evidence 2 - Visual User Header Misalignment
+
+The following screenshot captures the
+incorrect shopping cart icon placement
+under visual_user.
+
+![Incorrect shopping cart icon alignment](../screenshots/bugs/BUG-013-visual-user-header.png)
+
+#### Evidence 3 - Standard User Checkout Button Baseline
+
+The following screenshot captures the
+expected Checkout button placement
+under standard_user.
+
+![Correct Checkout button alignment](../screenshots/bugs/BUG-013-standard-user-checkout-button.png)
+
+#### Evidence 4 - Visual User Checkout Button Misalignment
+
+The following screenshot captures the
+incorrect Checkout button placement
+under visual_user.
+
+![Incorrect Checkout button alignment](../screenshots/bugs/BUG-013-visual-user-checkout-button.png)
+
+### Recommended Resolution
+
+Investigate the layout and positioning
+rules applied to the shopping cart icon
+and Checkout button.
+
+Review relevant CSS styling, spacing,
+alignment and container positioning.
+
+Ensure that both controls are displayed
+consistently across supported user
+accounts.
+
+Verify that correcting the visual
+alignment does not introduce functional
+regressions.
+
+The underlying technical cause has not
+been independently established.
+
+### Recommended Regression Testing
+
+After a fix is implemented, verify:
+
+- Correct shopping cart icon alignment.
+- Correct Checkout button alignment.
+- Consistent header layout.
+- Consistent shopping cart layout.
+- Shopping cart icon functionality.
+- Checkout button functionality.
+- Correct shopping cart item count display.
+- Alignment with an empty shopping cart.
+- Alignment with a single-product cart.
+- Alignment with a multi-product cart.
+- Alignment after page reload.
+- Alignment after application navigation.
+- Layout consistency across supported accounts.
+- Layout consistency across desktop viewports.
+- Layout consistency across tablet viewports.
+- Layout consistency across mobile viewports.
+- Absence of overlapping interface elements.
+- Absence of clipped interface controls.
+- Compatibility across Chrome, Firefox and Edge.
+
+### Related Observations
+
+A separate checkout navigation issue
+was reported during visual_user testing.
+
+Although the Checkout button successfully
+opens the checkout information page,
+subsequent checkout navigation may return
+the customer to the shopping cart instead
+of opening the checkout overview.
+
+That behaviour requires a separate
+functional investigation.
+
+No causal relationship between the
+checkout navigation issue and the visual
+alignment defects has been established.
+
+### Investigation Limitations
+
+The defect was identified during manual
+desktop exploratory testing.
+
+Exact pixel-level positioning differences
+were not measured.
+
+Cross-browser reproduction of these
+specific alignment issues has not
+been established.
+
+The underlying CSS or application source
+code was not independently examined.
+
+### Additional Notes
+
+SauceDemo is a deliberately fault-injected
+demonstration application designed for
+software testing practice.
+
+This report documents observed application
+behaviour as part of a QA portfolio project.
+
+The severity and priority classifications
+represent proposed QA assessments based
+on observed functionality and potential
+user impact.
+
+No application source code changes or
+production fixes were performed.
+
+### Additional Investigation - Mobile Responsiveness
+
+#### Test Environment
+
+- **Operating System:** Windows 11
+- **Browser:** Google Chrome
+- **Testing Method:** Chrome DevTools device emulation
+- **Viewport Width:** 390 px
+- **Viewport Height:** 844 px
+- **Orientation:** Portrait
+- **Baseline Account:** standard_user
+- **Affected Account:** visual_user
+- **Test Cases:** MOB-01 through MOB-08
+
+#### Objective
+
+The objective of this investigation was to
+determine whether the previously identified
+desktop alignment issues also affected
+the application at a mobile viewport size.
+
+Both accounts were tested using identical
+viewport dimensions to provide a consistent
+comparison.
+
+#### Steps to Reproduce
+
+1. Open Google Chrome.
+2. Navigate to https://www.saucedemo.com/.
+3. Open Chrome Developer Tools using F12.
+4. Enable device emulation using Ctrl + Shift + M.
+5. Select Responsive mode.
+6. Configure the viewport to 390 x 844 pixels.
+7. Log in using standard_user.
+8. Inspect the inventory page.
+9. Inspect the product details page.
+10. Add Sauce Labs Backpack to the shopping cart.
+11. Inspect the shopping cart layout.
+12. Navigate to the checkout information page.
+13. Inspect input fields and navigation controls.
+14. Record the baseline results.
+15. Repeat the same checks using visual_user.
+16. Compare the application layouts.
+
+#### Expected Result
+
+The application should adapt to the
+configured mobile viewport without
+unexpected horizontal scrolling,
+incorrect alignment, overlapping
+elements or clipped controls.
+
+Product images, descriptions, input
+fields and interactive controls should
+remain readable and accessible.
+
+#### Actual Result
+
+The standard_user account passed all
+eight mobile responsiveness checks.
+
+The visual_user account passed six
+checks and failed two checks.
+
+The shopping cart icon remained
+incorrectly positioned.
+
+The verification check for absence of
+unexpected overlapping or clipped
+elements also failed.
+
+The precise affected elements and
+extent of the overlap or clipping
+were not separately recorded.
+
+The tested Add to cart and Checkout
+controls remained accessible and
+functional.
+
+Checkout information fields remained
+within the configured viewport.
+
+#### Mobile Verification Results
+
+| Test ID | Verification                                       | standard_user | visual_user |
+| ------- | -------------------------------------------------- | ------------- | ----------- |
+| MOB-01  | No unexpected horizontal scrolling                 | Pass          | Pass        |
+| MOB-02  | Product images fit containers                      | Pass          | Pass        |
+| MOB-03  | Product descriptions are readable                  | Pass          | Pass        |
+| MOB-04  | Add to cart controls are accessible and functional | Pass          | Pass        |
+| MOB-05  | Shopping cart icon is correctly positioned         | Pass          | Fail        |
+| MOB-06  | Checkout controls are accessible and functional    | Pass          | Pass        |
+| MOB-07  | Checkout input fields fit viewport                 | Pass          | Pass        |
+| MOB-08  | No unexpected overlapping or clipped elements      | Pass          | Fail        |
+
+#### Mobile Execution Summary
+
+| Metric           | standard_user | visual_user | Combined |
+| ---------------- | ------------: | ----------: | -------: |
+| Checks performed |             8 |           8 |       16 |
+| Passed           |             8 |           6 |       14 |
+| Failed           |             0 |           2 |        2 |
+| Blocked          |             0 |           0 |        0 |
+| Pass rate        |          100% |         75% |    87.5% |
+
+#### Mobile Screenshot Evidence
+
+##### Standard User - Inventory
+
+![Standard user mobile inventory](../screenshots/mobile/standard-user-mobile-inventory.png)
+
+##### Visual User - Inventory
+
+![Visual user mobile inventory](../screenshots/mobile/visual-user-mobile-inventory.png)
+
+##### Standard User - Shopping Cart
+
+![Standard user mobile shopping cart](../screenshots/mobile/standard-user-mobile-cart.png)
+
+##### Visual User - Shopping Cart
+
+![Visual user mobile shopping cart](../screenshots/mobile/visual-user-mobile-cart.png)
+
+Additional mobile evidence for the product
+details and checkout information pages
+is available in the screenshots/mobile
+directory.
+
+#### Investigation Findings
+
+The shopping cart icon alignment defect
+was observed at both desktop and mobile
+viewport sizes.
+
+The visual_user account also failed
+the mobile check for unexpected
+overlapping or clipped elements.
+
+However, the tested interactive controls
+remained accessible and functional.
+
+The observed mobile layout findings
+have been included in BUG-013 rather
+than reported as a separate confirmed
+defect.
+
+A shared underlying technical cause
+has not been established.
+
+#### Updated Severity Assessment
+
+The defect remains classified as:
+
+- **Severity:** Low (S4)
+- **Priority:** P3
+
+The tested shopping and checkout
+controls remain functional despite
+the observed visual inconsistencies.
+
+The severity should be reassessed if
+further investigation establishes
+that overlapping or clipped elements
+prevent access to important controls
+or information.
+
+#### Mobile Testing Limitations
+
+Testing was performed using Chrome
+DevTools device emulation rather
+than a physical mobile device.
+
+Only one mobile viewport size and
+portrait orientation were evaluated.
+
+Native mobile browser behaviour,
+touch hardware, tablet layouts and
+additional mobile screen sizes were
+not independently verified.
+
+The exact positioning differences
+were not measured in pixels.
+
+The underlying CSS or application
+source code was not examined.
+
+---
+
+### Additional Investigation - Unexpected Checkout Navigation
+
+#### Investigation Information
+
+- **Investigation ID:** INV-001
+- **Module:** Checkout / Navigation
+- **Affected Account:** visual_user
+- **Environment:** Windows 11, Google Chrome
+- **Initial Observation:** Unexpected return to shopping cart
+- **Retest Status:** Passed
+- **Reproducibility:** Not established
+- **Disposition:** Not reproduced during controlled retest
+- **Root Cause:** Unknown
+
+#### Initial Observation
+
+During exploratory testing of visual_user,
+the application unexpectedly returned to
+the shopping cart instead of displaying
+the checkout overview.
+
+This prevented checkout financial verification
+during that particular test execution.
+
+A separate investigation was performed
+to determine whether the behaviour
+represented a reproducible functional defect.
+
+#### Controlled Retest Preparation
+
+Before repeating the checkout workflow,
+the following actions were performed:
+
+1. Reset the application state.
+2. Close all browser windows.
+3. Start a fresh browser session.
+4. Navigate to SauceDemo.
+5. Log in using visual_user.
+6. Add Sauce Labs Backpack to the shopping cart.
+7. Repeat the complete checkout workflow.
+
+#### Retest Results
+
+| Verification                     | Result |
+| -------------------------------- | ------ |
+| Login successful                 | Pass   |
+| Add Backpack to cart             | Pass   |
+| Open shopping cart               | Pass   |
+| Checkout opens information page  | Pass   |
+| First Name accepts input         | Pass   |
+| Last Name accepts input          | Pass   |
+| Postal Code accepts input        | Pass   |
+| Continue opens checkout overview | Pass   |
+| Checkout totals displayed        | Pass   |
+| Finish completes purchase        | Pass   |
+| Order confirmation displayed     | Pass   |
+
+#### Retest Execution Summary
+
+| Metric                        | Result |
+| ----------------------------- | -----: |
+| Verification checks performed |     11 |
+| Passed                        |     11 |
+| Failed                        |      0 |
+| Blocked                       |      0 |
+| Pass rate                     |   100% |
+
+#### Investigation Findings
+
+The complete checkout workflow executed
+successfully after resetting the application
+state and starting a fresh browser session.
+
+The previously observed unexpected return
+to the shopping cart was not reproduced.
+
+The application successfully displayed
+the checkout overview and allowed the
+customer to complete the purchase.
+
+The order confirmation page was displayed.
+
+#### Root Cause Considerations
+
+The successful retest suggests that
+application state or browser session state
+may have contributed to the initial
+observation.
+
+However, multiple conditions were changed
+before the retest.
+
+The underlying cause has therefore not
+been independently established.
+
+No application source code changes or
+defect fixes were performed.
+
+#### Final Disposition
+
+The initial observation is retained as
+an exploratory testing finding.
+
+A separate confirmed defect report has
+not been created because the behaviour
+was not reproduced during the controlled
+retest.
+
+The checkout workflow should continue
+to be monitored during future regression
+and exploratory testing.
+
+If the unexpected navigation behaviour
+recurs, additional investigation should
+be performed to isolate the conditions
+required to reproduce it.
+
+This investigation is excluded from the
+confirmed defect count.
